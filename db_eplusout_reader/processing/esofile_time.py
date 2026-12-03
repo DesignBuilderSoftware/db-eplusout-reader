@@ -106,9 +106,10 @@ def update_start_dates(dates):
     """Set accurate first date for monthly+ tables."""
 
     def set_start_date(orig, refs):
-        for ref in refs.values():
-            orig[0] = ref[0].replace(hour=0, minute=0)
-            return orig
+        # refs is never empty here: the caller only calls this when it is.
+        first_ref = next(iter(refs.values()))
+        orig[0] = first_ref[0].replace(hour=0, minute=0)
+        return orig
 
     timestep_to_monthly_dates = {k: dates[k] for k in dates if k in [TS, H, D, M]}
     if timestep_to_monthly_dates:
